@@ -1,0 +1,10 @@
+[CRITICAL] samples/vulnerable_app.py:20  Hard-coded secret (API_KEY assigned a string literal)
+           fix: Replace the hardcoded API_KEY with a secure environment variable or a configuration file.
+[HIGH]     samples/vulnerable_app.py:8  SQL injection (query built by string concatenation/f-string)
+           fix: Use parameterized queries to prevent SQL injection.
+[HIGH]     samples/vulnerable_app.py:13  Weak hashing (hashlib.md5 used (unsuitable for passwords))
+           fix: Replace hashlib.md5 with a suitable password hashing library like bcrypt or hashlib.sha256.
+[HIGH]     samples/vulnerable_app.py:17  Command injection (subprocess.run with a shell)
+           fix: Use subprocess.run with the `stdout` and `stderr` arguments to capture the output and handle the command injection vulnerability.
+
+4 finding(s) in 2 file(s)

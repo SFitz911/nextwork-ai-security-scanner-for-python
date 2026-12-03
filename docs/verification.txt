@@ -1,0 +1,20 @@
+$ mkdir -p docs && FORCE_COLOR= PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH python scanner.py samples/ | tee docs/scan-output.txt && PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH python -m pytest -q -s -p no:cacheprovider test_scanner.py
+
+[CRITICAL] samples/vulnerable_app.py:20  Hard-coded secret (API_KEY assigned a string literal)
+           fix: Replace the hardcoded API_KEY with a secure environment variable or a configuration file.
+[HIGH]     samples/vulnerable_app.py:8  SQL injection (query built by string concatenation/f-string)
+           fix: Use parameterized queries to prevent SQL injection.
+[HIGH]     samples/vulnerable_app.py:13  Weak hashing (hashlib.md5 used (unsuitable for passwords))
+           fix: Replace hashlib.md5 with a suitable password hashing library like bcrypt or hashlib.sha256.
+[HIGH]     samples/vulnerable_app.py:17  Command injection (subprocess.run with a shell)
+           fix: Use subprocess.run with the `stdout` and `stderr` arguments to capture the output and handle the command injection vulnerability.
+
+4 finding(s) in 2 file(s)
+..{'file': 'samples/vulnerable_app.py', 'line': 20, 'type': 'Hard-coded secret', 'evidence': 'API_KEY assigned a string literal', 'severity': 'CRITICAL', 'llm_confirmed': True, 'fix': 'Replace the hardcoded API_KEY with an environment variable or a secure configuration file.'}
+{'file': 'samples/vulnerable_app.py', 'line': 8, 'type': 'SQL injection', 'evidence': 'query built by string concatenation/f-string', 'severity': 'HIGH', 'llm_confirmed': True, 'fix': 'Use parameterized queries to prevent SQL injection.'}
+{'file': 'samples/vulnerable_app.py', 'line': 13, 'type': 'Weak hashing', 'evidence': 'hashlib.md5 used (unsuitable for passwords)', 'severity': 'HIGH', 'llm_confirmed': True, 'fix': 'Replace hashlib.md5 with a suitable hashing algorithm like hashlib.sha256 or hashlib.sha512 for password hashing.'}
+{'file': 'samples/vulnerable_app.py', 'line': 17, 'type': 'Command injection', 'evidence': 'subprocess.run with a shell', 'severity': 'HIGH', 'llm_confirmed': True, 'fix': 'Replace the shell command with a safer alternative, such as using the `subprocess.run` with `text=True` and `stdout=subprocess.PIPE` to capture the output and handle it safely.'}
+.
+3 passed in 7.95s
+
+[exit code 0]
